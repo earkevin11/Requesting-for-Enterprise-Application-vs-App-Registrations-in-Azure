@@ -1,0 +1,1 @@
+# Requesting-for-Enterprise-Application-vs-App-Registrations-in-Azure
