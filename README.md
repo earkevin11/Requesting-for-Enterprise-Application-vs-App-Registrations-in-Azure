@@ -158,4 +158,3 @@ When a customer submits a request, capture these details up front to route it co
 
 ---
 
-*Prepared for internal use by the STORM Cloud Security Team. For edge cases not covered here — multi-tenant app scenarios, B2B guest access to apps, or workload identity federation — escalate to the Identity & Access engineering track.*
