@@ -162,3 +162,88 @@ When a customer submits a request, capture these details up front to route it co
 
 ---
 
+## FAQ
+
+Q: If I register an Enterprise Application instead of an App Registration is it the same thing?
+
+A: No — they are related but not the same:
+
+- App Registration creates an application object in Entra ID. The application object is the global definition of the software (Application/client ID, redirect URIs, exposed scopes, client secrets/certificates, etc.). This is where you change the app’s definition and declare what API scopes the app will request.
+- Enterprise Application is the portal blade that shows and manages service principals (the tenant-local instances of an application). The service principal is the object used for tenant-scoped operations: assigning users/groups, configuring SSO/provisioning, and granting admin consent.
+
+When you create an App Registration, Azure automatically creates the corresponding service principal in that same (home) tenant. Creating or configuring an entry under Enterprise Applications normally affects the tenant-local service principal only — it does not change the global application object. If you need to update redirect URIs, rotate client secrets, or change what Graph scopes the app requests, do that in App registrations. If you need to assign users, configure single sign-on, or grant tenant consent, do that in Enterprise Applications.
+
+Q: What are the multiple ways to create an Enterprise Application (service principal)?
+
+A: Common ways a service principal is created or appears in a tenant:
+
+1. App Registration in the same tenant
+   - Creating an App Registration automatically creates the service principal in the same tenant.
+
+2. Consent / sign-in to a multi-tenant App Registration
+   - A multi-tenant app will provision a service principal in a consumer tenant when a user or admin signs in or grants consent.
+
+3. Add from the Azure AD gallery
+   - Adding a pre-integrated SaaS app (Salesforce, ServiceNow, etc.) via Enterprise Applications provisions a tenant-specific service principal.
+
+4. Direct creation via APIs/CLI/PowerShell
+   - Examples:
+     - Azure CLI: az ad sp create --id <application-id>
+     - Microsoft Graph: POST /servicePrincipals
+     - (Older) Azure AD PowerShell: New-AzureADServicePrincipal
+
+5. Provisioning / SCIM flows
+   - Automated provisioning from an identity provider or HR system can create or update enterprise app instances.
+
+6. “Create your own application” in the Enterprise Applications blade
+   - Portal flow to create a tenant-local app entry for SSO/provisioning without a gallery template.
+
+Q: Is the Enterprise Applications blade a section to view all of the service principals?
+
+A: Yes — the Enterprise Applications blade is the tenant-scoped management surface for service principals. It shows:
+
+- Gallery apps you've added to the tenant.
+- Service principals created from App Registrations (including multi-tenant apps that have been provisioned into your tenant).
+- Manually or programmatically created service principals (CLI/API).
+
+Important notes:
+- The view is tenant-scoped: you only see service principals for the current tenant.
+- The global application objects (App registrations) are shown in the App registrations blade; you can link between them by using the Application (client) ID or the “Managed application in local directory” link on an App Registration.
+
+Extra quick tips:
+- If you see an entry in App registrations but not in Enterprise Applications, check whether a service principal was created in this tenant or another tenant.
+- Use the Application (client) ID to correlate an App Registration with its service principal.
+
+---
+
+## Common scenarios & side-by-side differences
+
+This quick comparison and checklist helps request reviewers and requesters pick the right object and avoid common mistakes.
+
+- Who normally creates it?
+  - App Registration: app developer or product owner (developer portal, automation).
+  - Enterprise Application (service principal): created automatically from App registrations, via admin/user consent, by adding a gallery app, or by admins using CLI/API.
+
+- Where to make the change you need:
+  - App definition (redirect URIs, secrets, exposed scopes): App registrations.
+  - Tenant-specific access, user assignment, SSO configuration, admin consent: Enterprise Applications (service principal).
+
+- Visibility and scope:
+  - App Registration (application object) belongs to the home tenant and appears under App registrations.
+  - Service principals are tenant-local; Enterprise Applications lists only the service principals in the current tenant.
+
+- Common requester mistakes:
+  - Requesting an “Enterprise Application” when they actually need an App Registration to update secrets or redirect URIs.
+  - Expecting tenant-level changes in Enterprise Applications to alter the app’s global definition — they do not.
+  - Requesting broad Application permissions when a more limited Delegated permission would suffice.
+
+- Fast triage checklist:
+  1. Need a new client ID, redirect URIs, or secrets? → App Registration.
+  2. Need to assign users, enable SSO, or grant admin consent in the tenant? → Enterprise Application.
+  3. Is the workload running in Azure and able to use a Managed Identity? → Prefer Managed Identity.
+  4. Are Application (tenant-wide) permissions requested? → Flag for admin consent and security review.
+
+- Examples:
+  - Internal web app (employees only): create App Registration; a service principal will exist in home tenant for assignment.
+  - SaaS (Salesforce) SSO: add from the gallery as an Enterprise Application and configure provisioning / user assignment.
+  - Third-party multi-tenant vendor app: vendor registers in their tenant; your tenant gets a service principal when consented or a user signs in.
