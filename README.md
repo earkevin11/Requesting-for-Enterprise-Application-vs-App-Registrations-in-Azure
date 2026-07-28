@@ -162,7 +162,7 @@ When a customer submits a request, capture these details up front to route it co
 
 ---
 
-## FAQ
+## Frequently Asked Questions (FAQ)
 
 Q: If I register an Enterprise Application instead of an App Registration is it the same thing?
 
