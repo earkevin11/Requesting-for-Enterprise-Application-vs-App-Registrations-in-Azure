@@ -73,6 +73,8 @@ A service principal is the local, tenant-specific instance of an application —
 | **Service Principal** | The local security identity for an application in a given tenant | Every tenant that uses the app (home + any tenant it's used in) | The underlying object behind role assignments and consent — usually not requested directly by name |
 | **Enterprise Application** | The admin-center view/management surface for a service principal | Same as service principal | Assigning access, configuring SSO/provisioning for gallery or third-party SaaS apps, granting admin consent |
 
+> **Key takeaway**
+> When you register an Azure App Registration in Entra ID, the portal creates an application object and a corresponding service principal in the same (home) tenant. The service principal is what appears in the Enterprise applications blade and is the object used for sign‑ins, role assignments, and admin consent.
 ---
 
 ## 3. Decision Guide — What Should the Customer Actually Request?
