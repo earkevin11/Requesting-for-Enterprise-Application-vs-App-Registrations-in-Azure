@@ -48,6 +48,8 @@ An App Registration creates an application object in Entra ID. This is the globa
 - Can hold client secrets or certificates used for authentication (for confidential clients).
 - Only one application object exists per app, even if the app is used across many tenants.
 
+IMPORTANT: When you register an app under “App registrations” you create an application object (the app’s global definition). The portal will also create the corresponding service principal in the same (home) tenant; that service principal is what you manage from the “Enterprise applications” blade. For multi‑tenant apps, a service principal is created in a customer tenant only after that tenant consents or the app is used there. If you create the app object programmatically you may need to create the service principal explicitly.
+
 ### 2.2 Service Principal
 
 A service principal is the local, tenant-specific instance of an application — it is what actually gets referenced during sign-in and authorization checks, and what security roles, permissions, and consent are assigned to. Every application object has exactly one service principal in its home tenant, created automatically at registration. If the same app is used in another tenant, a separate service principal is created there.
