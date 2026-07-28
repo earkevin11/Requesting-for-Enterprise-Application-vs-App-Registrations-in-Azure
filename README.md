@@ -102,6 +102,19 @@ Use the questions below, in order, to route the request.
 
 ---
 
+## The One-Line Rule
+ 
+- **Creating a new App Registration** = you are building/defining a brand-new application identity.
+- **Registering an Enterprise Application** = you are connecting/enabling an application that already exists (built elsewhere, by a vendor, or in another tenant) so it can be used and managed in this tenant.
+**What that actually means in practice:**
+ 
+- **App Registration = ownership.** You're creating the app's identity from scratch: issuing its Application (Client) ID for the first time, setting redirect URIs, generating a secret/certificate, and declaring the permissions it will ask for. You control every property of the object, and you're responsible for its lifecycle (secret rotation, permission changes, decommissioning).
+- **Enterprise Application = consumption.** You're not creating anything new — you're plugging an already-built application into this tenant. Someone else (a vendor, a partner, or your own team via App Registration) already defined what the app is and what it asks for. Your job here is limited to *tenant-side* controls: who can sign in, whether SSO is configured, whether consent is granted, and whether an Azure RBAC role is assigned to it.
+- **The automatic link between them:** every App Registration creates its Enterprise Application (service principal) automatically in the home tenant at the same moment — you never do this as a separate step for your own apps. The only time you take a standalone "register the Enterprise Application" action is when the app's App Registration lives in *someone else's* tenant (a vendor or partner) and you're provisioning its presence in yours for the first time.
+- **A useful test:** if you can answer "what secret/certificate does this app use, and what permissions does it request," you're the owner and it's an App Registration situation. If you'd have to ask the vendor that question, it's an Enterprise Application situation.
+---
+ 
+
 ## 4. When Microsoft Graph API Permissions Are Needed
 
 Graph API permissions come up whenever an application needs to read or write data in Microsoft 365 / Entra ID on behalf of a user or as itself (users, groups, mail, calendars, sign-in logs, directory objects, etc.). Whether the customer needs to touch the App Registration, the Enterprise Application, or both depends on the permission type requested.
