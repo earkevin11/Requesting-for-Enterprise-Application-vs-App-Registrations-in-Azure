@@ -74,6 +74,9 @@ A service principal is the local, tenant-specific instance of an application —
 - This is where an admin grants tenant-wide admin consent for API permissions.
 - This is where you enable or review automatic user provisioning to a SaaS app.
 
+- Example: CrowdStrike has its own multi-tenant App Registration living in CrowdStrike's tenant with its permissions already declared (the Graph/ARM scopes it needs for CSPM scanning).
+When you or another admin clicked admin consent, you weren't creating anything new on the app-definition side — you were approving CrowdStrike's already-declared permission requests for your tenant.That consent action is exactly what triggers Entra ID to create the Enterprise Application AKA Service Principal locally — which is what shows up as the Enterprise Application you're seeing.
+
 ### 2.4 How the Three Relate
 
 | Concept | What it is | Where it lives | What customers use it for |
