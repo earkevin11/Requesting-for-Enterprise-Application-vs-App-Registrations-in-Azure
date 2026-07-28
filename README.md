@@ -106,7 +106,8 @@ Use the questions below, in order, to route the request.
  
 - **Creating a new App Registration** = you are building/defining a brand-new application identity.
 - **Registering an Enterprise Application** = you are connecting/enabling an application that already exists (built elsewhere, by a vendor, or in another tenant) so it can be used and managed in this tenant.
-**What that actually means in practice:**
+  
+## What that actually means in practice:
  
 - **App Registration = ownership.** You're creating the app's identity from scratch: issuing its Application (Client) ID for the first time, setting redirect URIs, generating a secret/certificate, and declaring the permissions it will ask for. You control every property of the object, and you're responsible for its lifecycle (secret rotation, permission changes, decommissioning).
 - **Enterprise Application = consumption.** You're not creating anything new — you're plugging an already-built application into this tenant. Someone else (a vendor, a partner, or your own team via App Registration) already defined what the app is and what it asks for. Your job here is limited to *tenant-side* controls: who can sign in, whether SSO is configured, whether consent is granted, and whether an Azure RBAC role is assigned to it.
