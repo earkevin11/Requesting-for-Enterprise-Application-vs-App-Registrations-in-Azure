@@ -59,7 +59,7 @@ IMPORTANT: When you register an app under “App registrations” you create an 
 
 ### 2.2 Service Principal
 
-A service principal is the local, tenant-specific instance of an application — it is what actually gets referenced during sign-in and authorization checks, and what security roles, permissions, [...]
+A service principal is the LOCAL, tenant-specific instance of an application — it is what actually gets referenced during sign-in and authorization checks, and what security roles, permissions.
 
 - This is the object RBAC role assignments actually point to.
 - This is the object that holds granted admin consent for Graph API permissions.
@@ -67,7 +67,7 @@ A service principal is the local, tenant-specific instance of an application —
 
 ### 2.3 Enterprise Application
 
-"Enterprise Application" is not a separate underlying object — it is the name of the blade in the Entra admin center that lists and manages service principals. When a customer says "I need an En[...]
+"Enterprise Application" is the not a separate underlying object — it is the name of the blade in the Entra admin center that lists and manages all of the service principals in your tenant. When a customer says "I need an service principal", 
 
 - This is where you find pre-built SaaS apps from the Entra gallery (e.g., Salesforce, ServiceNow, Workday).
 - This is where you assign users or groups to an app and configure SAML/OIDC single sign-on.
